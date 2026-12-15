@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивная галерея карточек с фильтрацией, поиском и тёмной темой">
+  <title>Практика 11 — Галерея динамических карточек</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Галерея карточек</h1>
+        <p class="counter">Всего карточек: <span id="artifact-count">0</span></p>
+      </div>
+      <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+    </header>
+
+    <div id="error-banner" class="banner hidden" role="alert">
+      Заполните название, категорию и URL изображения перед добавлением!
+    </div>
+
+    <section class="add-form" aria-label="Добавление новой карточки">
+      <input type="text" id="artifact-title" aria-label="Название карточки" placeholder="Название карточки">
+      <input type="text" id="artifact-category" aria-label="Категория карточки" placeholder="Категория (например: Техника, Смартфон)">
+      <input type="text" id="artifact-image" aria-label="URL изображения" placeholder="URL изображения (например: images/image.webp)">
+      <button type="button" id="add-btn" class="btn btn-primary">Добавить карточку</button>
+    </section>
+
+    <section class="filter-panel" aria-label="Поиск и фильтрация">
+      <input type="text" id="search-input" class="search-input" aria-label="Поиск по категории или названию" placeholder="Поиск по категории или названию...">
+      <div id="category-tabs" class="tabs">
+        <button type="button" class="tab active" data-category="all">Все</button>
+      </div>
+    </section>
+
+    <main id="gallery" class="gallery"></main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Закрыть окно">&times;</button>
+      <img id="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Увеличенное изображение карточки">
+      <span id="modal-badge" class="badge"></span>
+      <h2 id="modal-title">Заголовок карточки</h2>
+      <p id="modal-status"></p>
+    </div>
+  </div>
+
+</body>
+</html>
